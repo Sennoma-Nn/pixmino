@@ -28,7 +28,7 @@ local features = dbg.detect_features()
 local env_table = {
     love = love._version,
     lua = string.gsub(_VERSION:upper(), " ", "    "),
-    jit = jit and jit.version:upper() or "N/A",
+    jit = jit and jit.version:upper() or "JIT    N/A",
     os = love._os:upper(),
 }
 

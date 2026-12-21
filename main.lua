@@ -191,7 +191,7 @@ function love.keypressed(key)
         return
     end
 
-    if is_settings_menu() and key == "t" and (love.keyboard.isDown("lctrl") or love.keyboard.isDown("rctrl")) then
+    if is_settings_menu() and (key == "t" or key == "\\") and (love.keyboard.isDown("lctrl") or love.keyboard.isDown("rctrl")) then
         launcher.toggle()
         return
     end
