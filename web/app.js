@@ -1,4 +1,4 @@
-import { createSaveCoordinator, installLifecycleFlush, installCanvasFocusBridge } from './runtime.mjs';
+import { createSaveCoordinator, installLifecycleFlush, installCanvasFocusBridge } from './runtime.js';
 
 const byId = id => document.getElementById(id);
 const canvas = byId('canvas');

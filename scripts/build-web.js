@@ -73,11 +73,11 @@ export async function buildWeb() {
         const site = join(staging, 'site');
         command(process.execPath, [join(dependency, 'index.js'), archive, site, '-c', '-m', String(MEMORY), '-t', 'Pixmino']);
         await writeFile(join(site, 'love.js'), runtime);
-        for (const entry of ['index.html', 'style.css', 'runtime.mjs', 'app.mjs']) await cp(join(root, 'web', entry), join(site, entry));
+        for (const entry of ['index.html', 'style.css', 'runtime.js', 'app.js']) await cp(join(root, 'web', entry), join(site, entry));
         await cp(archive, join(site, 'pixmino.love'));
         await cp(join(root, 'LICENSE'), join(site, 'LICENSE'));
         await cp(join(dependency, 'LICENSE'), join(site, 'LOVE-JS-LICENSE.txt'));
-        await writeFile(join(site, 'RUNTIME-NOTICE.txt'), 'Built with love.js ' + version + ' (MIT).\nhttps://github.com/Davidobot/love.js\nThis distribution modifies the runtime storage initialization and exposes audio contexts for user-gesture resume.\nSee scripts/build-web.mjs in the Pixmino source for the guarded patches.\n');
+        await writeFile(join(site, 'RUNTIME-NOTICE.txt'), 'Built with love.js ' + version + ' (MIT).\nhttps://github.com/Davidobot/love.js\nThis distribution modifies the runtime storage initialization and exposes audio contexts for user-gesture resume.\nSee scripts/build-web.js in the Pixmino source for the guarded patches.\n');
         await writeFile(join(site, 'build-info.json'), JSON.stringify({ loveVersion: version, compatibility: true, initialMemory: MEMORY, files }, null, 2) + '\n');
         await rm(output, { recursive: true, force: true });
         await cp(site, output, { recursive: true });
