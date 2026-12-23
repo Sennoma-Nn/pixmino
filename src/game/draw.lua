@@ -107,6 +107,15 @@ local function draw_goal_lines(gx, gy, pw, ph, bs)
     end
 end
 
+local function locked_color(cell)
+    local t = utils.clamp((game.time - cell.lock_time) / 0.2, 0.5, 1)
+    if t >= 1 then
+        return cell.color
+    end
+
+    return utils.color_blend({ 1, 1, 1, 1 }, cell.color, t)
+end
+
 local function draw_playfield_cells(gx, gy, ph, bs)
     if not game.pf then return end
     for y = 1, game.pf.height do
@@ -117,7 +126,7 @@ local function draw_playfield_cells(gx, gy, ph, bs)
                 local cell = row[x]
                 if cell then
                     if cell.color[4] == nil or cell.color[4] > 0 then
-                        draw_block(gx + (x - 1) * bs, py, bs, cell.color, false, pf_cell_link(x, y, cell.id))
+                        draw_block(gx + (x - 1) * bs, py, bs, locked_color(cell), false, pf_cell_link(x, y, cell.id))
                     end
                 end
             end
@@ -136,7 +145,8 @@ local function draw_mino_borders(gx, gy, ph, bs)
                 if cell then
                     local px = gx + (x - 1) * bs
                     if cell.color[4] == nil or cell.color[4] > 0 then
-                        local border_color = utils.color_blend(utils.strip_a(cell.color), utils.strip_a(Colors.mino_border), Colors.mino_border[4])
+                        local cell_color = locked_color(cell)
+                        local border_color = utils.color_blend(utils.strip_a(cell_color), utils.strip_a(Colors.mino_border), Colors.mino_border[4])
                         skin.borders(px, py, bs, pf_cell_link(x, y, cell.id), border_color)
                     end
                 end
@@ -171,6 +181,13 @@ local function draw_piece(gx, gy, ph, bs)
     local dy = game.drop_y(p) - p.y
     local color = p.color
 
+    local lock_progress = 0
+    if dy == 0 then
+        local df = game.lock_delay_frames / 60
+        lock_progress = df > 0 and utils.clamp(1 - p.lock_delay / df, 0, 1) or 1
+    end
+    local piece_color = utils.color_blend(color, { 0, 0, 0, 0 }, 0.5 * lock_progress)
+
     local cells = game.piece_cells(p)
     local cell_set = {}
     for _, cell in ipairs(cells) do
@@ -200,10 +217,10 @@ local function draw_piece(gx, gy, ph, bs)
         local ox, oy = gx + (p.x - 2) * bs, gy + ph - (p.y + 1) * bs
         for i, cell in ipairs(cells) do
             if cell.y >= 1 and cell.y <= game.pf.height then
-                draw_block(gx + (cell.x - 1) * bs, gy + ph - cell.y * bs, bs, color, false, cell_links[i])
+                draw_block(gx + (cell.x - 1) * bs, gy + ph - cell.y * bs, bs, piece_color, false, cell_links[i])
             end
         end
-        draw_matrix_borders(m, ox, oy, bs, color, Colors.piece_border, block_connect_link)
+        draw_matrix_borders(m, ox, oy, bs, piece_color, Colors.piece_border, block_connect_link)
     end
 end
 

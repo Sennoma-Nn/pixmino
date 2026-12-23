@@ -361,7 +361,7 @@ local function lock_piece(is_hard)
             row = {}
             game.pf_data[cell.y] = row
         end
-        row[cell.x] = { color = p.color, id = p.id, drop_count = 0 }
+        row[cell.x] = { color = p.color, id = p.id, drop_count = 0, lock_time = game.time }
     end
 
     game_debug.piece("LOCK", p)
