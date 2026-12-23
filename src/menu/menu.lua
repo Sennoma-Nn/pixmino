@@ -259,6 +259,16 @@ menu.data = {
             desc_key = "SP_THANKS_DESC",
             jmp = "MENU_THANKS"
         },
+        {
+            text_key = "CONTRIBUTORS",
+            desc_key = "CONTRIBUTORS_DESC",
+            jmp = "MENU_CONTRIBUTORS"
+        },
+        {
+            text_key = "AGENTS",
+            desc_key = "AGENTS_DESC",
+            jmp = "MENU_AGENT"
+        },
     },
     MENU_THANKS = {
         {
@@ -296,9 +306,28 @@ menu.data = {
             desc_key = "SP_SFX_DESC",
             action = false
         },
+    },
+    MENU_CONTRIBUTORS = {
+        {
+            text_key = "CONTRIB_SENNOMA",
+            desc_key = "CONTRIB_SENNOMA_DESC",
+            action = false
+        },
+        {
+            text_key = "CONTRIB_JEXJWS",
+            desc_key = "CONTRIB_JEXJWS_DESC",
+            action = false
+        },
+    },
+    MENU_AGENT = {
         {
             text_key = "SP_DEEPSEEK",
             desc_key = "SP_DEEPSEEK_DESC",
+            action = false
+        },
+        {
+            text_key = "SP_CHATGPT",
+            desc_key = "SP_CHATGPT_DESC",
             action = false
         },
     },

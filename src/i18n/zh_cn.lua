@@ -40,6 +40,18 @@ i18n.text = {
     SP_THANKS = "特别鸣谢",
     SP_THANKS_DESC = "特别鸣谢",
 
+    CONTRIBUTORS = "贡献者",
+    CONTRIBUTORS_DESC = "贡献者",
+
+    AGENTS = "AGENTS",
+    AGENTS_DESC = "AI Agents",
+
+    CONTRIB_SENNOMA = "SENNOMA",
+    CONTRIB_SENNOMA_DESC = "~~ Sennoma-Nn ~~\r\n\n«像素立方»项目创建者｡",
+
+    CONTRIB_JEXJWS = "JEXJWS",
+    CONTRIB_JEXJWS_DESC = "~~ jexjws ~~\r\n\n贡献了 Web 端的支持｡",
+
     SP_PUSH = "PUSH",
     SP_PUSH_DESC = "Ulydev:\r\n\n用于 LÖVE 的 Push 函数库｡ (MIT)",
 
@@ -65,6 +77,9 @@ i18n.text = {
 
     SP_DEEPSEEK = "DEEPSEEK",
     SP_DEEPSEEK_DESC = "DeepSeek:\r\n\n用于代码审查､补全､以及部分代码的编写｡",
+
+    SP_CHATGPT = "CHAT-GPT",
+    SP_CHATGPT_DESC = "ChatGPT:\r\n\n完成了 Web 端支持的部分代码｡",
 
     PAUSE = "暂停",
     GAME_OVER = "游戏结束",

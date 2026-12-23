@@ -40,6 +40,18 @@ i18n.text = {
     SP_THANKS = "SP.ｻﾝｸｽ",
     SP_THANKS_DESC = "ｽﾍﾟｼｬﾙ ｻﾝｸｽ",
 
+    CONTRIBUTORS = "ｺｳｹﾝｼｬ",
+    CONTRIBUTORS_DESC = "ｺｳｹﾝｼｬ",
+
+    AGENTS = "AGENTS",
+    AGENTS_DESC = "AI Agents",
+
+    CONTRIB_SENNOMA = "SENNOMA",
+    CONTRIB_SENNOMA_DESC = "‾‾ Sennoma-Nn ‾‾\r\n\nﾋﾟｸｾﾐﾉ ﾉ ｻｸｾｲｼｬ｡",
+
+    CONTRIB_JEXJWS = "JEXJWS",
+    CONTRIB_JEXJWS_DESC = "‾‾ jexjws ‾‾\r\n\nWeb ﾀｲｵｳｦ ｺｳｹﾝ｡",
+
     SP_PUSH = "PUSH",
     SP_PUSH_DESC = "Ulydev:\r\n\nLOVE ﾖｳﾉ ﾗｲﾌﾞﾗﾘ Push｡\r\n(MIT)",
 
@@ -65,6 +77,9 @@ i18n.text = {
 
     SP_DEEPSEEK = "DEEPSEEK",
     SP_DEEPSEEK_DESC = "DeepSeek:\r\n\nｺｰﾄﾞ ﾚﾋﾞｭｰ､ﾎｶﾝ､ｲﾁﾌﾞﾉ ｺｰﾄﾞ\r\nｻｸｾｲﾆ ｼﾖｳ｡",
+
+    SP_CHATGPT = "CHAT-GPT",
+    SP_CHATGPT_DESC = "ChatGPT:\r\n\nWeb ﾀｲｵｳﾉ ｲﾁﾌﾞﾉ ｺｰﾄﾞｦ\r\nｶﾝｾｲ｡",
 
     PAUSE = "ﾎﾟｰｽﾞ",
     GAME_OVER = "ｹﾞｰﾑｵｰﾊﾞｰ",

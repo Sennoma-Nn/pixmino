@@ -40,6 +40,18 @@ i18n.text = {
     SP_THANKS = "SP.THANKS",
     SP_THANKS_DESC = "Special Thanks",
 
+    CONTRIBUTORS = "CONTRIB",
+    CONTRIBUTORS_DESC = "Contributors",
+
+    AGENTS = "AGENTS",
+    AGENTS_DESC = "AI Agents",
+
+    CONTRIB_SENNOMA = "SENNOMA",
+    CONTRIB_SENNOMA_DESC = "~~ Sennoma-Nn ~~\r\n\nPIXMINO project creator.",
+
+    CONTRIB_JEXJWS = "JEXJWS",
+    CONTRIB_JEXJWS_DESC = "~~ jexjws ~~\r\n\nContributed Web support.",
+
     SP_PUSH = "PUSH",
     SP_PUSH_DESC = "Ulydev:\r\n\nLibrary Push for LÖVE.\r\n(MIT)",
 
@@ -65,6 +77,9 @@ i18n.text = {
 
     SP_DEEPSEEK = "DEEPSEEK",
     SP_DEEPSEEK_DESC = "DeepSeek:\r\n\nUsed for code review,\r\ncompletion, and writing\r\npart of the code.",
+
+    SP_CHATGPT = "CHAT-GPT",
+    SP_CHATGPT_DESC = "ChatGPT:\r\n\nCompleted part of the code\r\nfor Web support.",
 
     PAUSE = "PAUSED",
     GAME_OVER = "GAME OVER",
