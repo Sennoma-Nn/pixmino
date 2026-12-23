@@ -32,6 +32,13 @@ local env_table = {
     os = love._os:upper(),
 }
 
+if love._os == "Linux" then
+    -- 否則 FreeBSD 等其他 Unix-Like 作業系統得到的也是 Linux
+    local handle = io.popen("uname -s")
+    env_table.os = handle:read("*l"):upper()
+    handle:close()
+end
+
 local function switch_to(new_state)
     menu.state = new_state
     menu.selection = menu.selections[new_state] or 1
