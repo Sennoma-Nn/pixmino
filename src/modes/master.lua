@@ -13,7 +13,15 @@ return {
         lock_delay   = function(game)
             return 30 - 0.75 * (lv - 1)
         end,
-        lock_resets  = 20,
+        lock_resets  = function(game)
+            if lv > 20 then
+                return 10
+            elseif lv > 10 then
+                return 15
+            else
+                return 20
+            end
+        end,
         lock_wait    = function(game)
             return 12 - 0.2 * (lv - 1)
         end,
