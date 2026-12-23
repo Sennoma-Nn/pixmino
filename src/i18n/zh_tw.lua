@@ -50,7 +50,7 @@ i18n.text = {
     CONTRIB_SENNOMA_DESC = "~~ Sennoma-Nn ~~\r\n\n«像素立方»專案創建者｡",
 
     CONTRIB_JEXJWS = "JEXJWS",
-    CONTRIB_JEXJWS_DESC = "~~ jexjws ~~\r\n\n貢獻了 Web 端的支援｡",
+    CONTRIB_JEXJWS_DESC = "~~ Jexjws ~~\r\n\n貢獻了 Web 端的支援｡",
 
     SP_PUSH = "PUSH",
     SP_PUSH_DESC = "Ulydev:\r\n\n用於 LÖVE 的 Push 函式庫｡ (MIT)",
@@ -114,6 +114,9 @@ i18n.text = {
 
     FIXED_STEP = "固定步長",
     FIXED_STEP_DESC = "如果你需要進行一些高精度操作,這些操作\r\n可能因為一些不確定的波動影響帶來\r\n不確定性,開啓後會鎖定60Hz執行邏輯\r\n不受螢幕更新率影響｡",
+
+    ROTATION_SYSTEM = "旋轉系統",
+    ROTATION_SYSTEM_DESC = "選擇形狀的旋轉系統｡",
 
     CONSOLE = "除錯主控臺",
     CONSOLE_DESC = "開啟除錯主控臺｡",

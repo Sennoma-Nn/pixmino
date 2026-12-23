@@ -3,6 +3,7 @@
 
 local bg = require("src.manager.bg")
 local locale = require("src.manager.locale")
+local minos = require("src.game.minos")
 local push = require("lib.push")
 local sfx = require("src.manager.sfx")
 local skin = require("src.manager.skin")
@@ -67,6 +68,7 @@ local default_settings = {
     },
     game = {
         fixed_step = true,
+        rotation_system = "prs",
         allow_user_script = false
     }
 }
@@ -210,6 +212,12 @@ local block_connect_labels = { "SAME (8-WAY)", "SAME (4-WAY)", "NONE" }
 local spawn_mark_values = { false, "danger", true }
 local spawn_mark_labels = { "OFF", "DANGER", "ALWAYS" }
 
+local rotation_system_values = minos.info.rs_list
+local rotation_system_labels = {}
+for i, name in ipairs(rotation_system_values) do
+    rotation_system_labels[i] = name:upper()
+end
+
 local bg_values = { "auto" }
 local bg_labels = { "AUTO" }
 for i, name in ipairs(bg.get_list()) do
@@ -275,6 +283,26 @@ Settings.menu = {
             get = function() return Settings.game.fixed_step end,
             set = function(v) Settings.game.fixed_step = v end,
             default = function() return default_settings.game.fixed_step end,
+        },
+        {
+            type = "list",
+            text_key = "ROTATION_SYSTEM",
+            desc_key = "ROTATION_SYSTEM_DESC",
+            items = rotation_system_labels,
+            values = rotation_system_values,
+            get_index = function()
+                local current = Settings.game.rotation_system
+                for i, value in ipairs(rotation_system_values) do
+                    if value == current then
+                        return i
+                    end
+                end
+                return 1
+            end,
+            set_index = function(idx)
+                Settings.game.rotation_system = rotation_system_values[idx]
+            end,
+            default = function() return default_settings.game.rotation_system end,
         },
     },
     MENU_SETTINGS_DISPLAY = {

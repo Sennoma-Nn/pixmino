@@ -50,7 +50,7 @@ i18n.text = {
     CONTRIB_SENNOMA_DESC = "~~ Sennoma-Nn ~~\r\n\nPIXMINO project creator.",
 
     CONTRIB_JEXJWS = "JEXJWS",
-    CONTRIB_JEXJWS_DESC = "~~ jexjws ~~\r\n\nContributed Web support.",
+    CONTRIB_JEXJWS_DESC = "~~ Jexjws ~~\r\n\nContributed Web support.",
 
     SP_PUSH = "PUSH",
     SP_PUSH_DESC = "Ulydev:\r\n\nLibrary Push for LÖVE.\r\n(MIT)",
@@ -114,6 +114,9 @@ i18n.text = {
 
     FIXED_STEP = "FIX STEP",
     FIXED_STEP_DESC = "If you need precise\r\nactions, those may become\r\nunstable due to uncertain\r\nfluctuations.\r\nTurn on to lock logic at a\r\nfixed 60Hz, independent of\r\nscreen refresh rate.",
+
+    ROTATION_SYSTEM = "ROT.SYS.",
+    ROTATION_SYSTEM_DESC = "Select the rotation system\r\nfor minos.",
 
     CONSOLE = "CONSOLE",
     CONSOLE_DESC = "Open the Debug console.",

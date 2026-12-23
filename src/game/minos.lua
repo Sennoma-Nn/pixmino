@@ -97,261 +97,265 @@ local SRSX_I     = {
     ["L>R"] = { { 0, 0 }, { 0, -1 }, { 1, 0 }, { -1, 0 }, { 0, 1 } },
 }
 
-
 local minos = {
-    I = {
-        shapes = {
-            { 0, 0, 0, 0 },
-            { 1, 1, 1, 1 },
-            { 0, 0, 0, 0 },
-            { 0, 0, 0, 0 }
-        },
-        color = function()
-            return Settings.display.block_color.I4
-        end,
-        preview = {
-            width = 4,
-            offset = { 0, 0 }
-        },
-        spawn = { 0, 1 },
-        wallkick = {
-            prs = PRS_I,
-            srsx = SRSX_I
-        },
-        spin = {
-            mask = {
-                { 0, 0, 0, 0, 0, 0 },
-                { 0, 1, 3, 3, 1, 0 },
-                { 2, 0, 0, 0, 0, 2 },
-                { 0, 1, 4, 4, 1, 0 },
-                { 0, 0, 0, 0, 0, 0 },
-                { 0, 0, 0, 0, 0, 0 }
-            },
-            result = function(mask)
-                local is_spin = mask[1] >= 3 and mask[2] == 2
-                local is_mini = mask[3] == 0 or mask[4] == 0
-
-                return { spin = is_spin, mini = is_mini }
-            end,
-        },
+    info = {
+        rs_list = { "prs", "srsx" }
     },
-    O = {
-        shapes = {
-            { 0, 0, 0, 0 },
-            { 0, 1, 1, 0 },
-            { 0, 1, 1, 0 },
-            { 0, 0, 0, 0 }
+    data = {
+        I = {
+            shapes = {
+                { 0, 0, 0, 0 },
+                { 1, 1, 1, 1 },
+                { 0, 0, 0, 0 },
+                { 0, 0, 0, 0 }
+            },
+            color = function()
+                return Settings.display.block_color.I4
+            end,
+            preview = {
+                width = 4,
+                offset = { 0, 0 }
+            },
+            spawn = { 0, 1 },
+            wallkick = {
+                prs = PRS_I,
+                srsx = SRSX_I
+            },
+            spin = {
+                mask = {
+                    { 0, 0, 0, 0, 0, 0 },
+                    { 0, 1, 3, 3, 1, 0 },
+                    { 2, 0, 0, 0, 0, 2 },
+                    { 0, 1, 4, 4, 1, 0 },
+                    { 0, 0, 0, 0, 0, 0 },
+                    { 0, 0, 0, 0, 0, 0 }
+                },
+                result = function(mask)
+                    local is_spin = mask[1] >= 3 and mask[2] == 2
+                    local is_mini = mask[3] == 0 or mask[4] == 0
+
+                    return { spin = is_spin, mini = is_mini }
+                end,
+            },
         },
-        color = function()
-            return Settings.display.block_color.O4
-        end,
-        preview = {
-            width = 2,
-            offset = { -1, 1 }
-        },
-        spawn = { 0, 1 },
-        wallkick = {
-            prs = PRS_O,
-            srsx = NONE_WK
-        },
-        spin = {
-            mask = {
+        O = {
+            shapes = {
+                { 0, 0, 0, 0 },
                 { 0, 1, 1, 0 },
-                { 2, 0, 0, 4 },
-                { 2, 0, 0, 4 },
-                { 0, 3, 3, 0 }
+                { 0, 1, 1, 0 },
+                { 0, 0, 0, 0 }
             },
-            result = function(mask)
-                local is_spin = true
-                is_spin = is_spin and mask[1] > 0
-                is_spin = is_spin and mask[2] > 0
-                is_spin = is_spin and mask[3] > 0
-                is_spin = is_spin and mask[4] > 0
-
-                local is_mini = false
-                is_mini = is_mini or mask[1] < 2
-                is_mini = is_mini or mask[2] < 2
-                is_mini = is_mini or mask[3] < 2
-                is_mini = is_mini or mask[4] < 2
-
-                return { spin = is_spin, mini = is_mini }
+            color = function()
+                return Settings.display.block_color.O4
             end,
-        },
-    },
-    T = {
-        shapes = {
-            { 0, 1, 0 },
-            { 1, 1, 1 },
-            { 0, 0, 0 }
-        },
-        color = function()
-            return Settings.display.block_color.T4
-        end,
-        preview = {
-            width = 3,
-            offset = { 0, 0 }
-        },
-        wallkick = {
-            prs = PRS_JLSTZ,
-            srsx = SRSX_JLSTZ
-        },
-        spin = {
-            mask = {
-                { 2, 0, 2 },
-                { 0, 0, 0 },
-                { 1, 0, 1 }
+            preview = {
+                width = 2,
+                offset = { -1, 1 }
             },
-            result = function(mask)
-                local sum = mask[1] + mask[2]
-                local is_spin = sum >= 3
-                local is_mini = mask[2] ~= 2
-
-                return { spin = is_spin, mini = is_mini }
-            end,
-        },
-    },
-    S = {
-        shapes = {
-            { 0, 1, 1 },
-            { 1, 1, 0 },
-            { 0, 0, 0 }
-        },
-        color = function()
-            return Settings.display.block_color.S4
-        end,
-        preview = {
-            width = 3,
-            offset = { 0, 0 }
-        },
-        wallkick = {
-            prs = PRS_JLSTZ,
-            srsx = SRSX_JLSTZ
-        },
-        spin = {
-            mask = {
-                { 0, 0, 0, 3, 0 },
-                { 0, 1, 0, 0, 3 },
-                { 2, 0, 0, 1, 0 },
-                { 0, 2, 0, 0, 0 },
-                { 0, 0, 0, 0, 0 }
+            spawn = { 0, 1 },
+            wallkick = {
+                prs = PRS_O,
+                srsx = NONE_WK
             },
-            result = function(mask)
-                local is_spin = mask[1] == 2 or mask[2] == 2 or mask[3] == 2
-                local is_mini = (mask[2] == 2 or mask[3] == 2) and mask[1] ~= 2
+            spin = {
+                mask = {
+                    { 0, 1, 1, 0 },
+                    { 2, 0, 0, 4 },
+                    { 2, 0, 0, 4 },
+                    { 0, 3, 3, 0 }
+                },
+                result = function(mask)
+                    local is_spin = true
+                    is_spin = is_spin and mask[1] > 0
+                    is_spin = is_spin and mask[2] > 0
+                    is_spin = is_spin and mask[3] > 0
+                    is_spin = is_spin and mask[4] > 0
 
-                return { spin = is_spin, mini = is_mini }
-            end,
-        },
-    },
-    Z = {
-        shapes = {
-            { 1, 1, 0 },
-            { 0, 1, 1 },
-            { 0, 0, 0 }
-        },
-        color = function()
-            return Settings.display.block_color.Z4
-        end,
-        preview = {
-            width = 3,
-            offset = { 0, 0 }
-        },
-        wallkick = {
-            prs = PRS_JLSTZ,
-            srsx = SRSX_JLSTZ
-        },
-        spin = {
-            mask = {
-                { 0, 3, 0, 0, 0 },
-                { 3, 0, 0, 1, 0 },
-                { 0, 1, 0, 0, 2 },
-                { 0, 0, 0, 2, 0 },
-                { 0, 0, 0, 0, 0 }
+                    local is_mini = false
+                    is_mini = is_mini or mask[1] < 2
+                    is_mini = is_mini or mask[2] < 2
+                    is_mini = is_mini or mask[3] < 2
+                    is_mini = is_mini or mask[4] < 2
+
+                    return { spin = is_spin, mini = is_mini }
+                end,
             },
-            result = function(mask)
-                local is_spin = mask[1] == 2 or mask[2] == 2 or mask[3] == 2
-                local is_mini = (mask[2] == 2 or mask[3] == 2) and mask[1] ~= 2
-
-                return { spin = is_spin, mini = is_mini }
-            end,
         },
-    },
-    J = {
-        shapes = {
-            { 1, 0, 0 },
-            { 1, 1, 1 },
-            { 0, 0, 0 }
-        },
-        color = function()
-            return Settings.display.block_color.J4
-        end,
-        preview = {
-            width = 3,
-            offset = { 0, 0 }
-        },
-        wallkick = {
-            prs = PRS_JLSTZ,
-            srsx = SRSX_JLSTZ
-        },
-        spin = {
-            mask = {
-                { 0, 0, 0, 0, 0 },
-                { 5, 0, 4, 3, 0 },
-                { 5, 0, 0, 0, 0 },
-                { 0, 2, 2, 1, 0 },
-                { 0, 0, 0, 0, 0 }
+        T = {
+            shapes = {
+                { 0, 1, 0 },
+                { 1, 1, 1 },
+                { 0, 0, 0 }
             },
-            result = function(mask)
-                local g1 = mask[1] + mask[3]
-                local g2 = mask[2] + mask[4]
-                local up = mask[3] + mask[4]
-                local dn = mask[1] + mask[2]
-
-                local is_spin = g1 >= 1 and g2 >= 1 and up ~= 0 and dn ~= 0
-                local is_mini = mask[5] < 1
-
-                return { spin = is_spin, mini = is_mini }
+            color = function()
+                return Settings.display.block_color.T4
             end,
-        },
-    },
-    L = {
-        shapes = {
-            { 0, 0, 1 },
-            { 1, 1, 1 },
-            { 0, 0, 0 }
-        },
-        color = function()
-            return Settings.display.block_color.L4
-        end,
-        preview = {
-            width = 3,
-            offset = { 0, 0 }
-        },
-        wallkick = {
-            prs = PRS_JLSTZ,
-            srsx = SRSX_JLSTZ
-        },
-        spin = {
-            mask = {
-                { 0, 0, 0, 0, 0 },
-                { 0, 3, 4, 0, 5 },
-                { 0, 0, 0, 0, 5 },
-                { 0, 1, 2, 2, 0 },
-                { 0, 0, 0, 0, 0 }
+            preview = {
+                width = 3,
+                offset = { 0, 0 }
             },
-            result = function(mask)
-                local g1 = mask[1] + mask[3]
-                local g2 = mask[2] + mask[4]
-                local up = mask[3] + mask[4]
-                local dn = mask[1] + mask[2]
+            wallkick = {
+                prs = PRS_JLSTZ,
+                srsx = SRSX_JLSTZ
+            },
+            spin = {
+                mask = {
+                    { 2, 0, 2 },
+                    { 0, 0, 0 },
+                    { 1, 0, 1 }
+                },
+                result = function(mask)
+                    local sum = mask[1] + mask[2]
+                    local is_spin = sum >= 3
+                    local is_mini = mask[2] ~= 2
 
-                local is_spin = g1 >= 1 and g2 >= 1 and up ~= 0 and dn ~= 0
-                local is_mini = mask[5] < 1
-
-                return { spin = is_spin, mini = is_mini }
-            end,
+                    return { spin = is_spin, mini = is_mini }
+                end,
+            },
         },
-    },
+        S = {
+            shapes = {
+                { 0, 1, 1 },
+                { 1, 1, 0 },
+                { 0, 0, 0 }
+            },
+            color = function()
+                return Settings.display.block_color.S4
+            end,
+            preview = {
+                width = 3,
+                offset = { 0, 0 }
+            },
+            wallkick = {
+                prs = PRS_JLSTZ,
+                srsx = SRSX_JLSTZ
+            },
+            spin = {
+                mask = {
+                    { 0, 0, 0, 3, 0 },
+                    { 0, 1, 0, 0, 3 },
+                    { 2, 0, 0, 1, 0 },
+                    { 0, 2, 0, 0, 0 },
+                    { 0, 0, 0, 0, 0 }
+                },
+                result = function(mask)
+                    local is_spin = mask[1] == 2 or mask[2] == 2 or mask[3] == 2
+                    local is_mini = (mask[2] == 2 or mask[3] == 2) and mask[1] ~= 2
+
+                    return { spin = is_spin, mini = is_mini }
+                end,
+            },
+        },
+        Z = {
+            shapes = {
+                { 1, 1, 0 },
+                { 0, 1, 1 },
+                { 0, 0, 0 }
+            },
+            color = function()
+                return Settings.display.block_color.Z4
+            end,
+            preview = {
+                width = 3,
+                offset = { 0, 0 }
+            },
+            wallkick = {
+                prs = PRS_JLSTZ,
+                srsx = SRSX_JLSTZ
+            },
+            spin = {
+                mask = {
+                    { 0, 3, 0, 0, 0 },
+                    { 3, 0, 0, 1, 0 },
+                    { 0, 1, 0, 0, 2 },
+                    { 0, 0, 0, 2, 0 },
+                    { 0, 0, 0, 0, 0 }
+                },
+                result = function(mask)
+                    local is_spin = mask[1] == 2 or mask[2] == 2 or mask[3] == 2
+                    local is_mini = (mask[2] == 2 or mask[3] == 2) and mask[1] ~= 2
+
+                    return { spin = is_spin, mini = is_mini }
+                end,
+            },
+        },
+        J = {
+            shapes = {
+                { 1, 0, 0 },
+                { 1, 1, 1 },
+                { 0, 0, 0 }
+            },
+            color = function()
+                return Settings.display.block_color.J4
+            end,
+            preview = {
+                width = 3,
+                offset = { 0, 0 }
+            },
+            wallkick = {
+                prs = PRS_JLSTZ,
+                srsx = SRSX_JLSTZ
+            },
+            spin = {
+                mask = {
+                    { 0, 0, 0, 0, 0 },
+                    { 5, 0, 4, 3, 0 },
+                    { 5, 0, 0, 0, 0 },
+                    { 0, 2, 2, 1, 0 },
+                    { 0, 0, 0, 0, 0 }
+                },
+                result = function(mask)
+                    local g1 = mask[1] + mask[3]
+                    local g2 = mask[2] + mask[4]
+                    local up = mask[3] + mask[4]
+                    local dn = mask[1] + mask[2]
+
+                    local is_spin = g1 >= 1 and g2 >= 1 and up ~= 0 and dn ~= 0
+                    local is_mini = mask[5] < 1
+
+                    return { spin = is_spin, mini = is_mini }
+                end,
+            },
+        },
+        L = {
+            shapes = {
+                { 0, 0, 1 },
+                { 1, 1, 1 },
+                { 0, 0, 0 }
+            },
+            color = function()
+                return Settings.display.block_color.L4
+            end,
+            preview = {
+                width = 3,
+                offset = { 0, 0 }
+            },
+            wallkick = {
+                prs = PRS_JLSTZ,
+                srsx = SRSX_JLSTZ
+            },
+            spin = {
+                mask = {
+                    { 0, 0, 0, 0, 0 },
+                    { 0, 3, 4, 0, 5 },
+                    { 0, 0, 0, 0, 5 },
+                    { 0, 1, 2, 2, 0 },
+                    { 0, 0, 0, 0, 0 }
+                },
+                result = function(mask)
+                    local g1 = mask[1] + mask[3]
+                    local g2 = mask[2] + mask[4]
+                    local up = mask[3] + mask[4]
+                    local dn = mask[1] + mask[2]
+
+                    local is_spin = g1 >= 1 and g2 >= 1 and up ~= 0 and dn ~= 0
+                    local is_mini = mask[5] < 1
+
+                    return { spin = is_spin, mini = is_mini }
+                end,
+            },
+        },
+    }
 }
 
 return minos

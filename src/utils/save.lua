@@ -5,6 +5,7 @@ local save = {}
 
 local settings = require("src.menu.settings")
 local locale = require("src.manager.locale")
+local minos = require("src.game.minos")
 local sfx = require("src.manager.sfx")
 local skin = require("src.manager.skin")
 local json = require("lib.json")
@@ -182,6 +183,17 @@ function save.load()
     end
     if not valid_skin then
         settings.display.skin = "block"
+    end
+
+    local valid_rs = false
+    for _, name in ipairs(minos.info.rs_list) do
+        if name == settings.game.rotation_system then
+            valid_rs = true
+            break
+        end
+    end
+    if not valid_rs then
+        settings.game.rotation_system = "prs"
     end
 
     if platform.is_web then

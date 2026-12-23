@@ -74,6 +74,7 @@ function game.load_settings(override)
     if override then
         utils.deep_merge(game.active_settings, override)
     end
+    game.wallkick = game.active_settings.game.rotation_system or "prs"
     skin.load(game.active_settings.display.skin)
 end
 
@@ -96,6 +97,7 @@ function game.stop()
     game.wait = 0
     game.bone = false
     game.drop_lock_armed = false
+    game.wallkick = "prs"
     game.notify = { text = "Never Gonna Give You Up", color = nil, time = 0 }
     BGM = nil
     sfx.set_bgm_volume(Settings.sound.volume.bgm)
@@ -149,7 +151,7 @@ function game.set_notify(text, color)
 end
 
 local function get_matrix(shape, dir)
-    local m = utils.rotate_matrix(minos[shape].shapes, dir)
+    local m = utils.rotate_matrix(minos.data[shape].shapes, dir)
     return m, #m
 end
 
@@ -171,7 +173,7 @@ local function piece_cells(piece)
 end
 
 local function spin_matrix(shape, dir)
-    local s = minos[shape].spin
+    local s = minos.data[shape].spin
     local m = utils.rotate_matrix(s.mask, dir)
     return m, #m
 end
@@ -198,7 +200,7 @@ local function spin_mask_cells(piece)
 end
 
 local function check_spin(piece)
-    local spin_def = minos[piece.shape].spin
+    local spin_def = minos.data[piece.shape].spin
     local m, n = spin_matrix(piece.shape, piece.dir)
     local mm, nn = get_matrix(piece.shape, piece.dir)
     local cr = (n - nn) / 2 + 2
@@ -437,7 +439,7 @@ local function refill_bag()
     for _, s in ipairs(bag) do
         game.bag[#game.bag + 1] = {
             shape = s,
-            color = utils.deep_clone(utils.get_value_if_func_call(minos[s].color)),
+            color = utils.deep_clone(utils.get_value_if_func_call(minos.data[s].color)),
         }
     end
 end
@@ -489,7 +491,7 @@ local function new_piece(entry, x, y)
 end
 
 local function spawn_pos(shape)
-    local s = minos[shape].spawn or { 0, 0 }
+    local s = minos.data[shape].spawn or { 0, 0 }
     return math.floor(game.pf.width / 2) + s[1], game.pf.height - 1 + s[2]
 end
 
@@ -575,7 +577,7 @@ end
 
 local function try_wallkick(piece, nd, no_kick)
     local from = piece.dir
-    local wkt = minos[piece.shape].wallkick and minos[piece.shape].wallkick[game.wallkick]
+    local wkt = minos.data[piece.shape].wallkick and minos.data[piece.shape].wallkick[game.wallkick]
     local moves = wkt and wkt[from .. ">" .. nd]
     if not moves then return false, false end
 
@@ -862,7 +864,7 @@ function game.update(dt)
     end
 end
 
-game.shapes = minos
+game.shapes = minos.data
 game.bone_color = bone_color
 game.get_matrix = get_matrix
 game.drop_y = drop_y

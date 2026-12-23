@@ -50,7 +50,7 @@ i18n.text = {
     CONTRIB_SENNOMA_DESC = "‾‾ Sennoma-Nn ‾‾\r\n\nﾋﾟｸｾﾐﾉ ﾉ ｻｸｾｲｼｬ｡",
 
     CONTRIB_JEXJWS = "JEXJWS",
-    CONTRIB_JEXJWS_DESC = "‾‾ jexjws ‾‾\r\n\nWeb ﾀｲｵｳｦ ｺｳｹﾝ｡",
+    CONTRIB_JEXJWS_DESC = "‾‾ Jexjws ‾‾\r\n\nWeb ﾀｲｵｳｦ ｺｳｹﾝ｡",
 
     SP_PUSH = "PUSH",
     SP_PUSH_DESC = "Ulydev:\r\n\nLOVE ﾖｳﾉ ﾗｲﾌﾞﾗﾘ Push｡\r\n(MIT)",
@@ -114,6 +114,9 @@ i18n.text = {
 
     FIXED_STEP = "ｺﾃｲｽﾃｯﾌﾟ",
     FIXED_STEP_DESC = "ｺｳｾｲﾄﾞﾉ ｿｳｻｶﾞ ﾋﾂﾖｳﾅ ﾊﾞｱｲ､\r\nﾌｶｸﾃｲﾅ ﾕﾗｷﾞ ﾆﾖﾘ ﾔﾔ\r\nﾌｱﾝﾃｲﾆ ﾅﾙｺﾄｶﾞ ｱﾙ｡ ONﾆｽﾙﾄ\r\nﾛｼﾞｯｸｦ 60Hzﾆ ｺﾃｲｼﾃ ｼﾞｯｺｳ｡\r\nﾘﾌﾚｯｼｭ ﾚｰﾄﾆ ｴｲｷｮｳ ｻﾚﾅｲ｡",
+
+    ROTATION_SYSTEM = "ｶｲﾃﾝｼｽﾃﾑ",
+    ROTATION_SYSTEM_DESC = "ﾐﾉﾉ ｶｲﾃﾝ ｼｽﾃﾑｦ ｾﾝﾀｸ｡",
 
     CONSOLE = "ｺﾝｿｰﾙ",
     CONSOLE_DESC = "ﾃﾞﾊﾞｯｸﾞ ｺﾝｿｰﾙｦ ﾋﾗｸ｡",
