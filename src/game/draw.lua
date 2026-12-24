@@ -108,7 +108,7 @@ local function draw_goal_lines(gx, gy, pw, ph, bs)
 end
 
 local function locked_color(cell)
-    local t = utils.clamp((game.time - cell.lock_time) / 0.2, 0.5, 1)
+    local t = utils.clamp((game.time - cell.lock_time) / 0.1, 0.5, 1)
     if t >= 1 then
         return cell.color
     end
